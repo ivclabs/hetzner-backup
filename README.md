@@ -28,7 +28,7 @@ The public site is down only while step 3 runs. A mostly empty cloud disk compre
 
 ## Run it
 
-Put the lab private key at `~/.ssh/hetzner_lab` and run `chmod 600` on it. The key is the one in the Google Drive folder from the assignment. The keys already on this PC are rejected by the server.
+Put the lab private key at `~/.ssh/hetzner_lab` and run `chmod 600` on it. The key is the one in the Google Drive folder from the assignment.
 
 ```bash
 scripts/inspect.sh
@@ -85,7 +85,6 @@ curl --resolve wordpress.multinomial.se:443:192.168.122.238 https://wordpress.mu
 
 ## Problems and what fixed them
 
-- The keys already on this PC were rejected. The OpenSSH private key from the lab folder, saved as `~/.ssh/hetzner_lab` with mode `600`, was accepted.
 - A Hetzner snapshot cannot be downloaded. Reading `/dev/sda` from root and compressing the stream produces a normal file.
 - The server also has a 100 GB disk of older backup files. It is not mounted and WordPress does not use it, so it is not in the image.
 - Netplan configures only MAC `92:00:06:ba:88:20`. The local VM uses that MAC, so the copied network config takes a DHCP address on `192.168.122.0/24`.
