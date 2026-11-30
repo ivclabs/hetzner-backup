@@ -1,0 +1,23 @@
+# Assignment handouts stay out of GitHub.
+*.pdf
+
+# Disk images and VM disks are local only. They are large and they
+# contain the live server, including the WordPress database.
+*.img
+*.raw
+*.img.gz
+*.img.zst
+*.qcow2
+*.vdi
+*.vmdk
+*.sha256
+
+# SSH private keys
+*.pem
+*.key
+hetzner_lab
+id_rsa
+id_ed25519
+
+# Local run logs that may contain host details from a failed attempt
+/notes/run/

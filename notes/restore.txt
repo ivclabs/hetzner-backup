@@ -1,0 +1,17 @@
+vm: hetzner-restore
+hypervisor: qemu:///system (KVM)
+address: 192.168.122.238/24
+mac: 92:00:06:ba:88:20
+firmware: uefi
+disk: /var/tmp/hetzner-lab/wordpress.qcow2
+hostname: komvux-ubuntu-4gb-hel1-2
+os: Ubuntu 24.04.4 LTS
+apache2: active
+mysql: active
+wordpress_siteurl: http://wordpress.multinomial.se
+wordpress_home: http://wordpress.multinomial.se
+wordpress_blogname: Website
+published_posts: 8
+published_pages: 1
+page_sha256: 9f3d7e05d055614c9bd08188292288034078e74ff947ad896718b70827947e4a
+page_compare: identical to https://wordpress.multinomial.se/ fetched at the same time

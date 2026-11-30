@@ -1,0 +1,85 @@
+hostname: komvux-ubuntu-4gb-hel1-2
+date: 2026-11-30T09:00:18+00:00
+os: Ubuntu 24.04.4 LTS
+
+=== cmdline ===
+BOOT_IMAGE=/boot/vmlinuz-6.8.0-106-generic root=UUID=b9653418-a61b-498d-a806-5ead1842f90e ro consoleblank=0 systemd.show_status=true console=tty1 console=ttyS0
+
+=== lsblk ===
+NAME     SIZE TYPE FSTYPE MOUNTPOINTS
+sda     38.1G disk        
+├─sda1  37.9G part ext4   /
+├─sda14    1M part        
+└─sda15  256M part vfat   /boot/efi
+sdb      100G disk ext4   
+sr0     1024M rom         
+
+=== root mount ===
+/dev/sda1 ext4   rw,relatime
+
+=== fstab ===
+# /etc/fstab: static file system information.
+#
+# Use 'blkid' to print the universally unique identifier for a
+# device; this may be used with UUID= as a more robust way to name devices
+# that works even if disks are added and removed. See fstab(5).
+#
+# <file system> <mount point>   <type>  <options>       <dump>  <pass>
+# / was on /dev/sda3 during curtin installation
+/dev/disk/by-uuid/b9653418-a61b-498d-a806-5ead1842f90e / ext4 defaults 0 1
+# /boot/efi was on /dev/sda2 during curtin installation
+/dev/disk/by-uuid/6B97-946A /boot/efi vfat defaults 0 1
+
+=== df ===
+Filesystem     Type   Size  Used Avail Use% Mounted on
+tmpfs          tmpfs  382M  876K  382M   1% /run
+/dev/sda1      ext4    38G  6.1G   30G  17% /
+tmpfs          tmpfs  1.9G     0  1.9G   0% /dev/shm
+tmpfs          tmpfs  5.0M     0  5.0M   0% /run/lock
+tmpfs          tmpfs  1.9G  220K  1.9G   1% /run/qemu
+/dev/sda15     vfat   253M  6.2M  246M   3% /boot/efi
+tmpfs          tmpfs  382M   12K  382M   1% /run/user/0
+
+=== netplan ===
+--- /etc/netplan/50-cloud-init.yaml ---
+network:
+  version: 2
+  ethernets:
+    eth0:
+      match:
+        macaddress: "92:00:06:ba:88:20"
+      addresses:
+      - "2a01:4f9:c013:9003::1/64"
+      nameservers:
+        addresses:
+        - 2a01:4ff:ff00::add:2
+        - 2a01:4ff:ff00::add:1
+      dhcp4: true
+      set-name: "eth0"
+      routes:
+      - on-link: true
+        to: "default"
+        via: "fe80::1"
+
+=== cloud-init ===
+status: done
+total 20
+-rw-r--r-- 1 root root 2071 Mar 27  2024 05_logging.cfg
+-rw-r--r-- 1 root root   90 Mar 16  2026 90_dpkg.cfg
+-rw-r--r-- 1 root root 4237 Jan  5  2025 90-hetznercloud.cfg
+-rw-r--r-- 1 root root  167 Mar 27  2024 README
+
+=== running web and database units ===
+apache2.service
+mysql.service
+
+=== web root ===
+117M	/var/www
+drwxr-xr-x 5 www-data www-data 4096 Nov 25 23:45 /var/www/html
+
+=== listeners ===
+Netid State  Recv-Q Send-Q      Local Address:Port  Peer Address:PortProcess                                                                                                                                                                                                                                                                                                                                
+tcp   LISTEN 0      151             127.0.0.1:3306       0.0.0.0:*    users:(("mysqld",pid=1222801,fd=25))                                                                                                                                                                                                                                                                                                  
+tcp   LISTEN 0      70              127.0.0.1:33060      0.0.0.0:*    users:(("mysqld",pid=1222801,fd=21))                                                                                                                                                                                                                                                                                                  
+tcp   LISTEN 0      511                     *:80               *:*    users:(("apache2",pid=1222894,fd=4),("apache2",pid=1222892,fd=4),("apache2",pid=1222849,fd=4),("apache2",pid=1222848,fd=4),("apache2",pid=1222847,fd=4),("apache2",pid=1222799,fd=4),("apache2",pid=1222798,fd=4),("apache2",pid=1222797,fd=4),("apache2",pid=1222796,fd=4),("apache2",pid=1222795,fd=4),("apache2",pid=1222793,fd=4))
+tcp   LISTEN 0      511                     *:443              *:*    users:(("apache2",pid=1222894,fd=6),("apache2",pid=1222892,fd=6),("apache2",pid=1222849,fd=6),("apache2",pid=1222848,fd=6),("apache2",pid=1222847,fd=6),("apache2",pid=1222799,fd=6),("apache2",pid=1222798,fd=6),("apache2",pid=1222797,fd=6),("apache2",pid=1222796,fd=6),("apache2",pid=1222795,fd=6),("apache2",pid=1222793,fd=6))

@@ -1,0 +1,8 @@
+date: 2026-11-30
+host: wordpress.multinomial.se (komvux-ubuntu-4gb-hel1-2)
+disk: /dev/sda
+disk_bytes: 40961572864
+archive: /var/tmp/hetzner-lab/wordpress.img.zst
+archive_bytes: 2974929107
+sha256: 98054cc23a075a5dd05b76018a8fbeb0d602a463e7e7279be67846c53a7540a3
+public_site_after_restart: HTTP 200
