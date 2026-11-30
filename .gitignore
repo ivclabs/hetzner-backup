@@ -21,3 +21,6 @@ id_ed25519
 
 # Local run logs that may contain host details from a failed attempt
 /notes/run/
+
+# Video transcripts stay on this PC.
+*transcript*

@@ -40,7 +40,7 @@ scripts/restore-kvm.sh
 
 ## GitHub
 
-Assignment PDFs, the disk image, and the SSH key are listed in `.gitignore`. Push the procedure and the notes, not those files.
+Assignment PDFs, the disk image, the SSH key, and video transcripts are listed in `.gitignore`. Push the procedure and the notes, not those files.
 
 ## Adjustments after boot
 
@@ -109,5 +109,3 @@ What could be better next time:
 - The restore target in the task is VirtualBox. VirtualBox is not installed here, so the boot was demonstrated on KVM. The same bytes import with `VBoxManage convertfromraw`.
 - `/dev/sdb` holds older backup files and is not mounted. A backup of every disk on the machine would include it. A backup of the running system does not need it.
 - Cloud-init still spends time looking for the Hetzner metadata service. Turning that off on the image would make the local boot quieter.
-
-The speaking script for the recording is `notes/video-transcript.md`.
