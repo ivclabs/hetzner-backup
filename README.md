@@ -108,3 +108,7 @@ What could be better next time:
 - The restore target in the task is VirtualBox. VirtualBox is not installed here, so the boot was demonstrated on KVM. The same bytes import with `VBoxManage convertfromraw`.
 - `/dev/sdb` holds older backup files and is not mounted. A backup of every disk on the machine would include it. A backup of the running system does not need it.
 - Cloud-init still spends time looking for the Hetzner metadata service. Turning that off on the image would make the local boot quieter.
+
+## Screenshots/Proof
+<img width="950" height="294" alt="screenshot-2026-12-01_10-41-02-ghostty" src="https://github.com/user-attachments/assets/8d7165d0-6f3c-4ab9-8673-b14a3d33af67" />
+<img width="867" height="569" alt="screenshot-2026-12-01_10-41-36-ghostty" src="https://github.com/user-attachments/assets/9bf07ec9-6fd5-4c77-918a-e0999444a9a1" />
